@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="workspace-mode" content="local">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="本地管理多语种文言、版本与翻译任务">
+  <title>Aa文言管理平台 V3.5</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到工作区</a>
+  <aside class="rail">
+    <div class="brand"><span class="brand-icon">Aa</span></div>
+    <nav aria-label="工作区"><section><button data-view="home"><span>⌂</span> 首页</button></section><section><h2>文言管理</h2><button data-view="work"><span aria-hidden="true">▤</span> 文言预览</button><button data-view="addWords"><span aria-hidden="true">＋</span> 新增文言</button><button data-view="updateWords"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15.5-5L21 9m0-6v6h-6M21 13a9 9 0 0 1-15.5 5L3 15m0 6v-6h6"/></svg></span> 修改文言</button><button data-view="translations"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg></span> 多语种翻译</button></section><section><h2>资源管理</h2><button data-view="versions"><span aria-hidden="true">◈</span> 版本管理</button><button data-view="branches"><span aria-hidden="true">⑂</span> 分支管理</button><button data-view="modules"><span aria-hidden="true">▦</span> 模块明细</button><button data-view="retired"><span aria-hidden="true">×</span> 废弃文言管理</button></section><section><h2>工具</h2><button data-view="logs"><span>☷</span> 操作日志</button><button data-view="activity"><span aria-hidden="true">◷</span> 工单记录</button><button data-view="guide"><span aria-hidden="true">?</span> 使用说明</button></section></nav>
+<div class="rail-note"><span></span> Aa文言管理平台 V3.5</div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="top"><span><button id="backHub">返回</button> <select aria-label="切换项目" id="switcher"></select> <b>/</b> <span id="breadcrumb"></span></span><div class="actions" id="session-actions" hidden><span class="tag" id="session-label"></span><button type="button" id="refresh-workspace" class="refreshIcon" title="刷新数据" aria-label="刷新数据"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M21 10a9.2 9.2 0 0 0-16.9-3M3 14a9.2 9.2 0 0 0 16.9 3"/></svg></button></div></header>
+    <div class="content" id="content"><p class="empty">正在加载文言库…</p></div>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><form id="dialog-form">
+    <header><h2 id="dialog-title"></h2><button type="button" class="close" aria-label="关闭">×</button></header>
+    <div id="dialog-body"></div>
+    <p id="dialog-error" class="dialog-error" role="alert" hidden></p>
+    <footer><button type="button" class="cancel">取消</button><button type="submit" class="primary" id="dialog-submit">保存</button></footer>
+  </form></dialog>
+<script src="./app.js"></script>
+</body>
+</html>
